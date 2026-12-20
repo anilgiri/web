@@ -38,7 +38,7 @@ a{color:var(--accent-text)}
 <h1 style="margin:0 auto 16px;max-width:760px;font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-0.02em">Your whole financial life, planned on your own computer.</h1>
 <p style="margin:0 auto 28px;max-width:640px;color:var(--muted);font-size:clamp(17px,2.2vw,20px)">Arth brings your stocks, mutual funds, EPF, PPF, NPS, deposits, loans and ESOPs into one private planner built for Indian investors. Your holdings and statements stay in a local database. Nothing is uploaded.</p>
 <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
-<a href="#download" style="background:var(--accent);color:var(--on-accent);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none">Download for free</a>
+<a href="#download" style="background:var(--accent);color:var(--on-accent);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none">Coming soon for Mac</a>
 <a href="#features" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none">See what it does</a>
 </div>
 <p style="margin:18px 0 0;color:var(--muted);font-size:14px">macOS now, Windows soon. No account, no subscription, no cloud.</p>
@@ -248,14 +248,14 @@ a{color:var(--accent-text)}
 </style>
 <section class="sec" id="download"><div class="wrap">
 <p class="eyebrow">Download</p>
-<h2>Free for Mac. Windows is coming soon.</h2>
-<p class="lede">Version 1.4.1. The installer needs nothing else: no Python, no Node.js, no setup.</p>
+<h2>Free, and coming soon for Mac and Windows.</h2>
+<p class="lede">Arth installs like any other app, with nothing else to set up: no Python, no Node.js.</p>
 <div class="dl">
 <div class="dlc">
 <h3>macOS</h3>
-<p class="sub">Disk image (.dmg). Runs on the processor type it was built for.</p>
-<a class="btn" href="#download">Download for Mac</a> <span class="ph">link to add</span>
-<p class="note">The first time, open the app, then allow it in System Settings → Privacy &amp; Security. Your data lives in ~/Library/Application Support/Arth Desktop.</p>
+<p class="sub">From the Mac App Store, so it installs and updates like any other Mac app.</p>
+<span class="btn" style="background:var(--sunken);color:var(--muted);cursor:default" aria-disabled="true">Coming soon to the Mac App Store</span>
+<p class="note">Your data will live in ~/Library/Application Support/Arth Desktop.</p>
 </div>
 <div class="dlc">
 <h3>Windows</h3>
@@ -263,9 +263,7 @@ a{color:var(--accent-text)}
 <span class="btn" style="background:var(--sunken);color:var(--muted);cursor:default" aria-disabled="true">Coming soon</span>
 <p class="note">The Windows version is on its way. Your data will live in %LOCALAPPDATA%\Arth Desktop\data.</p>
 </div>
-</div>
-<p class="note">Builds are not yet code-signed, which is why your system asks before opening them the first time.</p>
-</div></section>
+</div></div></section>
 
 <style>
 details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
@@ -282,8 +280,7 @@ details p{margin:0 0 16px;color:var(--muted)}
 <p class="eyebrow">Support</p>
 <h2>Questions and answers.</h2>
 <p class="lede">The app has its own Help page too, with a searchable glossary, how each figure is worked out and keyboard shortcuts.</p>
-<details open><summary>My Mac says the app can't be opened or is damaged.</summary><p>Arth isn't code-signed yet. Open it once, then go to System Settings → Privacy &amp; Security and choose Open Anyway. If you downloaded an older copy, quit it, delete it and install the new download.</p></details>
-<details><summary>How do I start without my real data?</summary><p>On the first screen of the setup wizard, choose Explore with demo data. You can add your household and accounts later.</p></details>
+<details open><summary>How do I start without my real data?</summary><p>On the first screen of the setup wizard, choose Explore with demo data. You can add your household and accounts later.</p></details>
 <details><summary>How do I move my data to a new computer?</summary><p>In Settings → Backups, make a backup with a passphrase. Install Arth on the new computer, restore the backup file there and restart the app.</p></details>
 <details><summary>Does Arth trade for me?</summary><p>No. The trading cockpit and market desk show ideas from fixed rules, with entry, stop and size. Arth never places, changes or cancels an order.</p></details>
 <details><summary>Which tax years are supported?</summary><p>FY 2025-26 rules are built in. Later years are assumed to match until you confirm or edit them in Settings → Tax rules. Surcharge, loss set-off across buckets and carried-forward losses aren't modelled yet.</p></details>
