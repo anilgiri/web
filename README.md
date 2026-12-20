@@ -8,3 +8,5 @@ anilgiri.github.io, so this repo lands under it at /web).
 | `arth/` | Arth | https://nil.is/web/arth/ | `site/` in the private arth repo, published with `scripts/site/publish.sh` |
 
 Edit a site in its own source, not here; the publish script replaces its folder.
+
+Support for each app is through this repo's issues; Arth uses the `arth` label and its own issue form.

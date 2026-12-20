@@ -1,0 +1,39 @@
+name: Arth support
+description: Ask a question, report a problem or suggest something for Arth Desktop.
+title: "[Arth] "
+labels: ["arth"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues here are public. Please don't include statements, PANs, account numbers, amounts or anything else private.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What is this about?
+      options:
+        - A question
+        - Something isn't working
+        - A suggestion
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Arth version
+      description: Shown at the bottom of Settings.
+      placeholder: "1.4.1"
+  - type: dropdown
+    id: platform
+    attributes:
+      label: Computer
+      options:
+        - Mac
+        - Windows
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: What you were doing, what you expected and what happened.
+    validations:
+      required: true
