@@ -1,5 +1,5 @@
-name: Arth support
-description: Ask a question, report a problem or suggest something for Arth: Personal Finance.
+name: "Arth support"
+description: "Ask a question, report a problem or suggest something for Arth: Personal Finance."
 title: "[Arth] "
 labels: ["arth"]
 body:
