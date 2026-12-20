@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arth: your money, on your computer</title>
+<meta name="description" content="Arth Desktop is a private personal finance and investment planner for Indian investors. It runs on your own Mac or Windows PC, and your data never leaves it.">
+<link rel="canonical" href="https://nil.is/apps/arth/">
+<meta property="og:url" content="https://nil.is/apps/arth/">
+<meta property="og:title" content="Arth: your money, on your computer">
+<style>
+:root{--bg:#f6f7f9;--surface:#fff;--sunken:#eef0f3;--ink:#15171a;--muted:#5d6470;--line:#e3e6ea;--accent:#1d6ee8;--on-accent:#fff;--accent-soft:#e3edfd;--on-accent-soft:#0d3f8f;--accent-text:#1a63d1;--gold:#d39a1c;--indigo:#2d3f8c;--warning:#8f5d00;color-scheme:light dark}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#101214;--surface:#1a1d21;--sunken:#2a2e35;--ink:#f2f4f7;--muted:#a3aab5;--line:#30353c;--accent:#5b9dff;--on-accent:#05162e;--accent-soft:#16294a;--on-accent-soft:#cfe0ff;--accent-text:#7aafff;--warning:#e6b450}}
+:root[data-theme="dark"]{--bg:#101214;--surface:#1a1d21;--sunken:#2a2e35;--ink:#f2f4f7;--muted:#a3aab5;--line:#30353c;--accent:#5b9dff;--on-accent:#05162e;--accent-soft:#16294a;--on-accent-soft:#cfe0ff;--accent-text:#7aafff;--warning:#e6b450}
+:root[data-theme="light"],:root:has(#t-light:checked){--bg:#f6f7f9;--surface:#fff;--sunken:#eef0f3;--ink:#15171a;--muted:#5d6470;--line:#e3e6ea;--accent:#1d6ee8;--on-accent:#fff;--accent-soft:#e3edfd;--on-accent-soft:#0d3f8f;--accent-text:#1a63d1;--warning:#8f5d00;color-scheme:light}
+:root:has(#t-dark:checked){--bg:#101214;--surface:#1a1d21;--sunken:#2a2e35;--ink:#f2f4f7;--muted:#a3aab5;--line:#30353c;--accent:#5b9dff;--on-accent:#05162e;--accent-soft:#16294a;--on-accent-soft:#cfe0ff;--accent-text:#7aafff;--warning:#e6b450;color-scheme:dark}
+.mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:var(--surface)}
+.mode input{position:absolute;opacity:0;pointer-events:none}
+.mode label{padding:5px 11px;border-radius:999px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+.mode input:checked+label{background:var(--accent-soft);color:var(--on-accent-soft);font-weight:600}
+.mode input:focus-visible+label{outline:2px solid var(--accent);outline-offset:1px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI Variable Text","Segoe UI",Roboto,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--accent-text)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 16px}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap" style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:16px;padding-bottom:16px">
+<a href="#top" style="display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:700;font-size:19px"><svg width="36" height="36" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#2d3f8c"/><circle cx="512" cy="512" r="360" fill="#a36f00"/><circle cx="512" cy="512" r="324.0" fill="#d39a1c"/><circle cx="512" cy="512" r="280.8" fill="none" stroke="#a36f00" stroke-width="16.2"/><path d="M359.2 396.8Q371.9 387.8 391.4 382.9Q410.9 378 430.2 378Q448.6 378 465.7 382.7Q482.9 387.4 495.8 397Q508.7 406.6 516.7 421.2Q524.7 435.8 524.7 456Q524.7 476.7 515.1 491.2Q505.4 505.8 494.6 512.4Q501.7 514.7 511.3 516.4Q520.9 518 531.7 518Q546.8 518 559.2 515Q571.7 511.9 578.3 507.2V425.9H549.1V381.7H675.1V425.9H636.1V682H578.3V558.4Q574.5 560.8 566.8 562Q559 563.1 549.6 563.1Q540.7 563.1 532.7 561.5Q524.7 559.8 516.7 556.6L515.8 558Q522.3 565 526.1 575.6Q529.9 586.2 529.9 598.4Q529.9 616.7 522.8 631Q515.8 645.4 503.1 655.3Q490.4 665.1 472.3 670.3Q454.2 675.5 431.6 675.5Q406.2 675.5 383.7 668.4Q361.1 661.4 348.9 651.5L366.8 612Q378.1 620.5 391.9 625.2Q405.8 629.9 423.2 629.9Q444.3 629.9 457.7 619.3Q471.1 608.7 471.1 589.5Q471.1 569.7 458.2 558Q445.3 546.2 420.8 546.2H387.4V501.6H415.2Q437.7 501.6 451.8 491Q465.9 480.4 465.9 461.6Q465.9 442.3 453 432.9Q440.1 423.5 422.2 423.5Q410 423.5 398.3 426.8Q386.5 430.1 375.7 437.2Z" fill="#2d3f8c"/><rect x="324.9" y="378.0" width="374.2" height="40.0" rx="10.0" fill="#2d3f8c"/></svg>Arth</a>
+<nav style="display:flex;gap:18px;font-size:15px;flex-wrap:wrap;justify-content:flex-end"><a href="#features" style="color:var(--muted);text-decoration:none">Features</a><a href="#privacy" style="color:var(--muted);text-decoration:none">Privacy</a><a href="#download" style="color:var(--muted);text-decoration:none">Download</a><a href="#support" style="color:var(--muted);text-decoration:none">Support</a>
+<span class="mode" role="radiogroup" aria-label="Colour mode"><input type="radio" name="theme" id="t-auto" value="auto" checked><label for="t-auto" title="Follow your system">Auto</label><input type="radio" name="theme" id="t-light" value="light"><label for="t-light">☀︎ Light</label><input type="radio" name="theme" id="t-dark" value="dark"><label for="t-dark">☾ Dark</label></span></nav>
+</div>
+<div class="wrap" id="top" style="padding-top:40px;padding-bottom:56px;text-align:center">
+<p style="display:inline-block;margin:0 0 18px;padding:5px 12px;border-radius:999px;background:var(--accent-soft);color:var(--on-accent-soft);font-size:14px;font-weight:600">अर्थ · Arth Desktop 1.4.1 for Mac · Windows coming soon</p>
+<h1 style="margin:0 auto 16px;max-width:760px;font-size:clamp(34px,6vw,56px);line-height:1.08;letter-spacing:-0.02em">Your whole financial life, planned on your own computer.</h1>
+<p style="margin:0 auto 28px;max-width:640px;color:var(--muted);font-size:clamp(17px,2.2vw,20px)">Arth brings your stocks, mutual funds, EPF, PPF, NPS, deposits, loans and ESOPs into one private planner built for Indian investors. Your holdings and statements stay in a local database. Nothing is uploaded.</p>
+<div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap">
+<a href="#download" style="background:var(--accent);color:var(--on-accent);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none">Download for free</a>
+<a href="#features" style="background:var(--surface);color:var(--ink);border:1px solid var(--line);padding:13px 22px;border-radius:12px;font-weight:600;text-decoration:none">See what it does</a>
+</div>
+<p style="margin:18px 0 0;color:var(--muted);font-size:14px">macOS now, Windows soon. No account, no subscription, no cloud.</p>
+</div>
+</header>
+
+<style>
+.strip{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.strip div{background:var(--surface);padding:18px 16px;text-align:center}
+.strip b{display:block;font-size:22px}
+.strip span{color:var(--muted);font-size:14px}
+@media (max-width:640px){.strip{grid-template-columns:repeat(2,1fr)}}
+</style>
+<section class="wrap" style="padding-bottom:56px">
+<div class="strip">
+<div><b>15+</b><span>asset types in one view</span></div>
+<div><b>FIFO</b><span>tax lots and capital gains</span></div>
+<div><b>127.0.0.1</b><span>the only place it listens</span></div>
+<div><b>0</b><span>orders placed for you, ever</span></div>
+</div>
+</section>
+
+<style>
+.shots{display:grid;grid-template-columns:1.25fr 1fr;gap:20px}
+.win{--k-bg:#f5f1e8;--k-card:#fffdf8;--k-ink:#1f1b16;--k-muted:#5f5649;--k-line:#e4dccb;--k-acc:#2d3f8c;--k-soft:#e2e5f3;--k-gold:#c98a00;--k-pos:#2f6b2f;--k-pos-s:#e1eedb;--k-neg:#a3222f;--k-neg-s:#f6dfdf;background:var(--k-bg);color:var(--k-ink);border-radius:14px;overflow:hidden;border:1px solid rgba(0,0,0,.08);box-shadow:0 18px 40px -18px rgba(20,24,40,.35);font-size:13px;line-height:1.4;color-scheme:light}
+.win .bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:#ebe5d8;border-bottom:1px solid var(--k-line)}
+.win .bar i{width:10px;height:10px;border-radius:50%;background:#d8cfbd;display:inline-block}
+.win .bar span{margin-left:8px;color:var(--k-muted);font-size:12px;font-weight:600}
+.win .body{padding:16px}
+.win .k{background:var(--k-card);border:1px solid var(--k-line);border-radius:10px;padding:12px}
+.win .lbl{color:var(--k-muted);font-size:11px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+.win .big{font-size:26px;font-weight:700;letter-spacing:-.01em}
+.win .pos{color:var(--k-pos)}.win .neg{color:var(--k-neg)}
+.win .chip{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.win .row{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--k-line)}
+.win .row:last-child{border-bottom:0}
+.cap{margin:10px 2px 0;font-size:15px}.cap b{display:block}.cap span{color:var(--muted)}
+.shot-main{grid-row:span 2}
+@media (max-width:860px){.shots{grid-template-columns:1fr}.shot-main{grid-row:auto}}
+</style>
+<section class="wrap" id="screens" style="padding-bottom:64px">
+<div class="shots">
+
+<figure class="shot-main" style="margin:0">
+<div class="win" role="img" aria-label="Arth Overview screen with net worth, its growth chart and asset allocation against target">
+<div class="bar"><i></i><i></i><i></i><span>Arth · Overview</span></div>
+<div class="body">
+<div style="display:grid;grid-template-columns:1.3fr 1fr;gap:12px">
+<div class="k"><div class="lbl">Household net worth</div><div class="big">₹1,84,62,300</div><div class="pos" style="font-weight:600">+₹21,48,900 this year · XIRR 13.8%</div>
+<svg viewBox="0 0 320 120" style="width:100%;height:auto;margin-top:8px" aria-hidden="true"><defs><linearGradient id="nw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2d3f8c" stop-opacity=".28"/><stop offset="1" stop-color="#2d3f8c" stop-opacity="0"/></linearGradient></defs><path d="M0 104 L26 100 L53 97 L80 92 L106 94 L133 84 L160 78 L186 72 L213 64 L240 58 L266 44 L293 38 L320 26 L320 120 L0 120Z" fill="url(#nw)"/><path d="M0 104 L26 100 L53 97 L80 92 L106 94 L133 84 L160 78 L186 72 L213 64 L240 58 L266 44 L293 38 L320 26" fill="none" stroke="#2d3f8c" stroke-width="2.5" stroke-linejoin="round"/><path d="M0 108 L320 66" fill="none" stroke="#c98a00" stroke-width="1.5" stroke-dasharray="4 4"/><text x="4" y="14" font-size="10" fill="#5f5649">Net worth vs plan (dashed), last 3 years</text></svg>
+</div>
+<div class="k"><div class="lbl">Allocation vs target</div>
+<div style="margin-top:8px">
+<div class="row"><span>Equity</span><span><b>64%</b> <span style="color:#5f5649">/ 60%</span></span></div>
+<div style="height:6px;border-radius:4px;background:#ece5d6;margin:-2px 0 6px"><div style="width:64%;height:6px;border-radius:4px;background:#2d3f8c"></div></div>
+<div class="row"><span>Debt and PF</span><span><b>24%</b> <span style="color:#5f5649">/ 28%</span></span></div>
+<div style="height:6px;border-radius:4px;background:#ece5d6;margin:-2px 0 6px"><div style="width:24%;height:6px;border-radius:4px;background:#5b72c9"></div></div>
+<div class="row"><span>Gold</span><span><b>7%</b> <span style="color:#5f5649">/ 7%</span></span></div>
+<div style="height:6px;border-radius:4px;background:#ece5d6;margin:-2px 0 6px"><div style="width:7%;height:6px;border-radius:4px;background:#c98a00"></div></div>
+<div class="row"><span>Cash</span><span><b>5%</b> <span style="color:#5f5649">/ 5%</span></span></div>
+</div>
+<div style="margin-top:8px;color:#5f5649;font-size:12px">Next SIP to debt fixes the drift without selling.</div>
+</div>
+</div>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px">
+<div class="k"><div class="lbl">FIRE</div><div style="font-size:18px;font-weight:700">11 yrs 4 mo</div><div style="color:#5f5649">to regular FIRE</div></div>
+<div class="k"><div class="lbl">This month</div><div style="font-size:18px;font-weight:700">₹1,15,000</div><div style="color:#5f5649">to invest · 3 due</div></div>
+<div class="k"><div class="lbl">Tax window</div><div style="font-size:18px;font-weight:700">₹62,400</div><div style="color:#5f5649">gains to book tax-free</div></div>
+</div>
+<div class="k" style="margin-top:12px">
+<div class="lbl" style="margin-bottom:4px">Needs a look</div>
+<div class="row"><span>Large cap fund B (Regular plan)</span><span class="chip" style="background:var(--k-neg-s);color:var(--k-neg)">Switch</span></div>
+<div class="row"><span>Mid cap fund D</span><span class="chip" style="background:#f4e9cc;color:#7a5300">Review</span></div>
+<div class="row"><span>Index fund A</span><span class="chip" style="background:var(--k-pos-s);color:var(--k-pos)">Accumulate</span></div>
+</div>
+</div></div>
+<figcaption class="cap"><b>Everything in one view</b><span>Net worth against your plan, allocation drift and what needs a decision.</span></figcaption>
+</figure>
+
+<figure style="margin:0">
+<div class="win" role="img" aria-label="Arth FIRE screen with a Monte Carlo projection and the odds of reaching the target">
+<div class="bar"><i></i><i></i><i></i><span>Arth · FIRE</span></div>
+<div class="body">
+<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px"><div><div class="lbl">Odds of reaching ₹6.2 Cr by 52</div><div class="big">86%</div></div><span class="chip" style="background:var(--k-soft);color:var(--k-acc)">2,000 simulated markets</span></div>
+<svg viewBox="0 0 320 110" style="width:100%;height:auto;margin-top:6px" aria-hidden="true"><path d="M0 100 C80 92 160 70 320 6 L320 58 C160 84 80 96 0 100Z" fill="#2d3f8c" opacity=".14"/><path d="M0 100 C80 94 160 78 320 22 L320 44 C160 82 80 95 0 100Z" fill="#2d3f8c" opacity=".2"/><path d="M0 100 C80 94.5 160 80 320 33" fill="none" stroke="#2d3f8c" stroke-width="2.5"/><line x1="0" y1="34" x2="320" y2="34" stroke="#c98a00" stroke-dasharray="4 4"/><text x="4" y="29" font-size="10" fill="#7a5300">target corpus</text></svg>
+<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px;text-align:center">
+<div class="k" style="padding:8px"><div class="lbl">Lean</div><b>age 47</b></div>
+<div class="k" style="padding:8px"><div class="lbl">Regular</div><b>age 52</b></div>
+<div class="k" style="padding:8px"><div class="lbl">Fat</div><b>age 56</b></div>
+</div>
+</div></div>
+<figcaption class="cap"><b>A FIRE plan you can test</b><span>Monte Carlo odds, Lean to Fat FIRE dates and what-if sliders.</span></figcaption>
+</figure>
+
+<figure style="margin:0">
+<div class="win" role="img" aria-label="Arth fund verdict screen recommending a switch, with the tax cost and payback period">
+<div class="bar"><i></i><i></i><i></i><span>Arth · Large cap fund B</span></div>
+<div class="body">
+<div style="display:flex;justify-content:space-between;align-items:center"><b style="font-size:15px">Verdict</b><span class="chip" style="background:var(--k-neg-s);color:var(--k-neg)">Switch to Direct</span></div>
+<div class="k" style="margin-top:10px">
+<div class="row"><span>3-yr return vs category</span><span class="neg"><b>−2.1%</b> a year</span></div>
+<div class="row"><span>Peer rank in category</span><span><b>71st</b> of 98</span></div>
+<div class="row"><span>Tax and exit load today</span><span><b>₹8,240</b></span></div>
+<div class="row"><span>Switch pays for itself in</span><span class="pos"><b>7 months</b></span></div>
+</div>
+<div style="margin-top:8px;color:#5f5649;font-size:12px">Why: a Direct twin of the same fund costs less every year. Waiting 4 months turns 2 lots long-term and saves ₹3,100.</div>
+</div></div>
+<figcaption class="cap"><b>Verdicts that show their working</b><span>Switch, review or hold, with the tax cost and the payback.</span></figcaption>
+</figure>
+
+</div>
+</section>
+
+<style>
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.eyebrow{margin:0 0 8px;color:var(--accent-text);font-weight:600;font-size:14px;letter-spacing:.04em;text-transform:uppercase}
+.sec h2{margin:0 0 12px;font-size:clamp(26px,4vw,36px);line-height:1.15;letter-spacing:-0.01em}
+.lede{margin:0 0 32px;color:var(--muted);max-width:680px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:22px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.ic{width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--on-accent-soft);display:flex;align-items:center;justify-content:center;font-size:20px;margin-bottom:14px}
+@media (max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="features"><div class="wrap">
+<p class="eyebrow">Features</p>
+<h2>One place to see, plan and decide.</h2>
+<p class="lede">Arth applies fixed, visible rules to your own data, and every flag tells you why it was raised.</p>
+<div class="grid">
+<div class="card"><div class="ic">◎</div><h3>One view of everything</h3><p>Stocks, mutual funds, ETFs, bonds, EPF, PPF, NPS, deposits, property and loans, per person and for the whole household.</p></div>
+<div class="card"><div class="ic">✓</div><h3>This month</h3><p>One checklist after salary day: what to invest, where it should go, what is due, decisions waiting and guardrails to watch.</p></div>
+<div class="card"><div class="ic">↗</div><h3>FIRE planning</h3><p>Lean, regular, Fat and Coast FIRE with a countdown, what-if sliders, Monte Carlo projections and a withdrawal stress test.</p></div>
+<div class="card"><div class="ic">₹</div><h3>Tax centre</h3><p>Every sale matched to its purchases, short and long-term gains, 80C and NPS deductions, old versus new regime, and CSVs for your CA.</p></div>
+<div class="card"><div class="ic">⇄</div><h3>Switch, review or hold</h3><p>Each fund against its benchmark and SEBI category peers, with the tax and exit load of switching today and how long a switch takes to pay off.</p></div>
+<div class="card"><div class="ic">▦</div><h3>What you really own</h3><p>Look-through exposure to each company and sector across your funds, and an overlap matrix that finds true duplicates.</p></div>
+<div class="card"><div class="ic">◷</div><h3>Calendar and reminders</h3><p>SIPs, maturities, lots turning long-term, lock-ins ending, ESOP vesting and tax dates, with an .ics export for your own calendar.</p></div>
+<div class="card"><div class="ic">◆</div><h3>ESOPs and loans</h3><p>Vesting schedules, buybacks and an IPO projection, plus loan schedules and a prepay-or-invest comparison.</p></div>
+<div class="card"><div class="ic">•••</div><h3>Hide amounts and share</h3><p>Hide rupee figures with one tap before showing your screen, or save any page as an A4 PDF made right in the app.</p></div>
+</div>
+</div></section>
+
+<style>
+.two{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);position:relative}
+.list li::before{content:"✓";position:absolute;left:4px;color:var(--accent-text);font-weight:700}
+.panel{background:var(--indigo);color:#f5f1e8;border-radius:20px;padding:28px}
+.panel h3{margin:0 0 10px;font-size:20px;color:#fff}
+.panel p{margin:0 0 12px;color:#dfe3f3;font-size:15px}
+@media (max-width:800px){.two{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="privacy"><div class="wrap">
+<p class="eyebrow">Privacy</p>
+<h2>Your money stays on your machine.</h2>
+<p class="lede">Arth is built so there is nothing to leak. There is no Arth server, no account and no analytics.</p>
+<div class="two">
+<ul class="list">
+<li>The app's server listens on your own computer (127.0.0.1) and nowhere else.</li>
+<li>Holdings, transactions and settings live in a local database in your data folder.</li>
+<li>PANs, API keys, tokens and statements waiting for review are encrypted with a key kept beside it.</li>
+<li>Statement passwords are used once in memory and never stored.</li>
+<li>Backups are encrypted with a passphrase that you choose and Arth never stores.</li>
+<li>Turn the daily refresh off in Settings and Arth makes no outgoing requests at all.</li>
+</ul>
+<div class="panel">
+<h3>What does go out</h3>
+<p>Only requests for public market data: the AMFI NAV file, NSE index lists, and price history by scheme code or ticker. None of these carry your quantities or values.</p>
+<p style="margin:0">If you connect Zerodha, your Kite login and tokens go only to Zerodha.</p>
+</div>
+</div>
+</div></section>
+
+<style>
+.tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-size:15px}
+.tbl th,.tbl td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+.tbl th{background:var(--sunken);font-weight:600}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td:first-child{font-weight:600;white-space:nowrap}
+@media (max-width:600px){.tbl td:first-child{white-space:normal}}
+</style>
+<section class="sec" id="import"><div class="wrap">
+<p class="eyebrow">Getting your data in</p>
+<h2>Bring in what you already have.</h2>
+<p class="lede">Every import is shown for review before anything is added, and holdings that appear in two sources are counted once.</p>
+<table class="tbl">
+<tr><th>Source</th><th>How</th></tr>
+<tr><td>Zerodha</td><td>Live through Kite MCP with your Zerodha login, your own Kite Connect app, or Console exports.</td></tr>
+<tr><td>CAMS / KFintech</td><td>Your password-protected consolidated account statement (PDF).</td></tr>
+<tr><td>NSDL / CDSL</td><td>Your CAS PDF for demat shares, ETFs, bonds and NPS.</td></tr>
+<tr><td>Groww, Kuvera, others</td><td>CSV templates with loose header matching.</td></tr>
+<tr><td>EPF, PPF, NPS</td><td>Balances and monthly contributions, an EPF passbook PDF, or the NPS CRA statement.</td></tr>
+<tr><td>Deposits, gold bonds, property</td><td>Typed in or from a CSV template.</td></tr>
+</table>
+</div></section>
+
+<style>
+.dl{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.dlc{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:26px}
+.dlc h3{margin:0 0 4px;font-size:22px}
+.dlc .sub{margin:0 0 18px;color:var(--muted);font-size:15px}
+.btn{display:inline-block;background:var(--accent);color:var(--on-accent);padding:12px 20px;border-radius:12px;font-weight:600;text-decoration:none}
+.note{margin:16px 0 0;font-size:14px;color:var(--muted)}
+.ph{background:var(--sunken);border:1px dashed var(--line);border-radius:8px;padding:2px 6px;color:var(--warning);font-size:13px;font-weight:600}
+@media (max-width:700px){.dl{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="download"><div class="wrap">
+<p class="eyebrow">Download</p>
+<h2>Free for Mac. Windows is coming soon.</h2>
+<p class="lede">Version 1.4.1. The installer needs nothing else: no Python, no Node.js, no setup.</p>
+<div class="dl">
+<div class="dlc">
+<h3>macOS</h3>
+<p class="sub">Disk image (.dmg). Runs on the processor type it was built for.</p>
+<a class="btn" href="#download">Download for Mac</a> <span class="ph">link to add</span>
+<p class="note">The first time, open the app, then allow it in System Settings → Privacy &amp; Security. Your data lives in ~/Library/Application Support/Arth Desktop.</p>
+</div>
+<div class="dlc">
+<h3>Windows</h3>
+<p class="sub">Setup.exe, installed for your user only. No administrator needed.</p>
+<span class="btn" style="background:var(--sunken);color:var(--muted);cursor:default" aria-disabled="true">Coming soon</span>
+<p class="note">The Windows version is on its way. Your data will live in %LOCALAPPDATA%\Arth Desktop\data.</p>
+</div>
+</div>
+<p class="note">Builds are not yet code-signed, which is why your system asks before opening them the first time.</p>
+</div></section>
+
+<style>
+details{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:0 18px;margin-bottom:10px}
+summary{cursor:pointer;padding:16px 0;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
+details[open] summary::after{content:"–"}
+details p{margin:0 0 16px;color:var(--muted)}
+.contact{margin-top:28px;background:var(--accent-soft);color:var(--on-accent-soft);border-radius:20px;padding:26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.contact h3{margin:0 0 4px;font-size:20px}
+.contact p{margin:0}
+</style>
+<section class="sec" id="support"><div class="wrap">
+<p class="eyebrow">Support</p>
+<h2>Questions and answers.</h2>
+<p class="lede">The app has its own Help page too, with a searchable glossary, how each figure is worked out and keyboard shortcuts.</p>
+<details open><summary>My Mac says the app can't be opened or is damaged.</summary><p>Arth isn't code-signed yet. Open it once, then go to System Settings → Privacy &amp; Security and choose Open Anyway. If you downloaded an older copy, quit it, delete it and install the new download.</p></details>
+<details><summary>How do I start without my real data?</summary><p>On the first screen of the setup wizard, choose Explore with demo data. You can add your household and accounts later.</p></details>
+<details><summary>How do I move my data to a new computer?</summary><p>In Settings → Backups, make a backup with a passphrase. Install Arth on the new computer, restore the backup file there and restart the app.</p></details>
+<details><summary>Does Arth trade for me?</summary><p>No. The trading cockpit and market desk show ideas from fixed rules, with entry, stop and size. Arth never places, changes or cancels an order.</p></details>
+<details><summary>Which tax years are supported?</summary><p>FY 2025-26 rules are built in. Later years are assumed to match until you confirm or edit them in Settings → Tax rules. Surcharge, loss set-off across buckets and carried-forward losses aren't modelled yet.</p></details>
+<details><summary>Why doesn't Arth show my SIPs from Zerodha?</summary><p>Kite MCP doesn't report SIPs. Arth finds them in the purchases your CAMS or KFintech statement records, and you can confirm, correct or add them.</p></details>
+<details><summary>Where are the logs if something goes wrong?</summary><p>In logs/arth.log inside your data folder. In the app, File → Show Log File opens it. It records what the app was doing when something went wrong.</p></details>
+<div class="contact">
+<div><h3>Still stuck?</h3><p>Open Help inside Arth for the glossary, how each figure is worked out and the known limits.</p></div>
+</div>
+</div></section>
+
+<style>
+footer{border-top:1px solid var(--line);padding:32px 0 40px;color:var(--muted);font-size:14px}
+footer p{margin:0 0 8px}
+</style>
+<footer><div class="wrap">
+<p>Arth applies fixed, visible rules to your own data. Everything is computed on your computer. It is not investment, tax or legal advice, and its figures are not guaranteed to be accurate. Check important numbers against your statements and talk to a professional before acting.</p></div></footer>
+<script>
+(function(){
+  var key="arth-theme",root=document.documentElement,orig=root.getAttribute("data-theme"),saved;
+  function apply(v){
+    if(v==="light"||v==="dark"){root.setAttribute("data-theme",v);root.style.colorScheme=v;}
+    else{if(orig)root.setAttribute("data-theme",orig);else root.removeAttribute("data-theme");root.style.colorScheme="";}
+  }
+  try{saved=localStorage.getItem(key)}catch(e){}
+  var el=document.getElementById("t-"+(saved||"auto"));
+  if(el)el.checked=true;
+  apply(saved||"auto");
+  document.querySelectorAll('input[name="theme"]').forEach(function(r){
+    r.addEventListener("change",function(){apply(r.value);try{localStorage.setItem(key,r.value)}catch(e){}});
+  });
+})();
+</script>
+</body>
+</html>
